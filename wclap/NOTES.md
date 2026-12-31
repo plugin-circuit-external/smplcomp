@@ -23,3 +23,15 @@ It is the simplified version of the same author's [CTAGDRC](https://github.com/p
 - The parameter "Power" does nothing, and the editor has no button for it.
 - The input gain also is on the dry signal of the mix.
 - What the meter shows (input, output or gain reduction) isn't saved.
+- With "Gain Reduction" selected the meter's menu opens scrolled to its end, because it has to fit into the window. Point at its arrow to get back.
+
+## What works
+
+Tested in Chromium, WebKit and Firefox: all knobs, a double click for the default, the meter with its three readings, sessions, and the page after
+the audio was stopped.
+
+The compressor gives the same samples as the original with JUCE 5.4.7.
+
+## Not tested
+
+The page in a native host, and touch.
