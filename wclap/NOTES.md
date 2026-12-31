@@ -19,7 +19,8 @@ It is the simplified version of the same author's [CTAGDRC](https://github.com/p
 ## As in the original
 
 - A new instance compresses from -20 dB with an attack of 10 ms, though it shows -10 dB and 2 ms, until these knobs are moved for the first
-  time. Setting the values that are shown already changes nothing. A saved project keeps this.
+  time. Setting exactly the values that are shown changes nothing, but a host that rounds them when it sets them switches to the shown ones.
+  A saved project keeps this.
 - The parameter "Power" does nothing, and the editor has no button for it.
 - The input gain also is on the dry signal of the mix.
 - What the meter shows (input, output or gain reduction) isn't saved.
