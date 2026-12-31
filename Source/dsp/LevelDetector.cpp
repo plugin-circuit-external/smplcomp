@@ -27,6 +27,12 @@ void LevelDetector::prepare(const double& fs)
     state02 = 0.0;
 }
 
+void LevelDetector::reset()
+{
+    state01 = 0.0;
+    state02 = 0.0;
+}
+
 void LevelDetector::setAttack(const double& attack)
 {
     if (attack != attackTimeInSeconds)
@@ -92,4 +98,6 @@ void LevelDetector::applyBallistics(float* src, int numSamples)
     // Apply ballistics to src buffer
     for (int i = 0; i < numSamples; ++i)
         src[i] = processPeakBranched(src[i]);
+
+    if (!std::isfinite(state01)) state01 = 0.0; // or an infinite input silences it for good
 }

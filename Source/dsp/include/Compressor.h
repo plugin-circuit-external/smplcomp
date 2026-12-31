@@ -36,6 +36,9 @@ public:
     // Prepares compressor with a ProcessSpec-Object containing samplerate, blocksize and number of channels
     void prepare(const dsp::ProcessSpec& ps);
 
+    // Forgets the audio before, keeps all settings
+    void reset();
+
     // Sets compressor to bypassed/not bypassed
     void setPower(bool);
 

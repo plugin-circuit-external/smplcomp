@@ -1,0 +1,20 @@
+version = "1.0.0"
+title = "SMPLComp"
+description = "Simple compressor with a soft knee, parallel mix and level metering"
+authors = ["Phillip Lamp"]
+license = "GPL-3.0-or-later"
+homepage = "https://github.com/p-hlp/SMPLComp"
+
+[upstream]
+repository = "https://github.com/p-hlp/SMPLComp"
+commit = "c228ec65f185016d986db0b04b467f35b507e222"
+changes = "Built for WebAssembly, with the editor as a separate web module, a saved state, and an engine that recovers from infinite input."
+
+[[component]]
+name = "Roboto"
+kind = "font"
+license = "Apache-2.0"
+url = "https://github.com/googlefonts/roboto-2"
+copyright = ["Copyright 2011 Google Inc. All Rights Reserved."]
+paths = ["Fonts/Roboto-Light.ttf", "Fonts/Roboto-Regular.ttf", "Fonts/Roboto-Medium.ttf", "Fonts/Roboto-Bold.ttf"]
+notice = ["kit:licenses/Apache-2.0.txt"]

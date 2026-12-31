@@ -33,6 +33,9 @@ public:
     // Prepares LevelDetector with a ProcessSpec-Object containing samplerate, blocksize and number of channels
     void prepare(const double& fs);
 
+    // Forgets the level before
+    void reset();
+
     // Sets attack time constant
     void setAttack(const double&);
 

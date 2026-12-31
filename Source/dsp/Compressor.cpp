@@ -32,6 +32,11 @@ void Compressor::prepare(const juce::dsp::ProcessSpec& ps)
     originalSignal.clear();
 }
 
+void Compressor::reset()
+{
+    ballistics.reset();
+}
+
 void Compressor::setPower(bool newPower)
 {
     bypassed = newPower;
@@ -95,7 +100,7 @@ float Compressor::getMaxGainReduction()
 
 void Compressor::process(AudioBuffer<float>& buffer)
 {
-    if (!bypassed)
+    if (!bypassed && buffer.getNumSamples() > 0)
     {
         const auto numSamples = buffer.getNumSamples();
         const auto numChannels = buffer.getNumChannels();
@@ -112,7 +117,8 @@ void Compressor::process(AudioBuffer<float>& buffer)
 
         // Get max l/r amplitude values and fill sidechain signal
         FloatVectorOperations::abs(rawSidechainSignal, buffer.getReadPointer(0), numSamples);
-        FloatVectorOperations::max(rawSidechainSignal, rawSidechainSignal, buffer.getReadPointer(1), numSamples);
+        if (numChannels > 1)
+            FloatVectorOperations::max(rawSidechainSignal, rawSidechainSignal, buffer.getReadPointer(1), numSamples);
 
         // Compute attenuation - converts side-chain signal from linear to logarithmic domain
         gainComputer.applyCompressionToBuffer(rawSidechainSignal, numSamples);
